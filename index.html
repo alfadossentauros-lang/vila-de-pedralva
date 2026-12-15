@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vila de Pedralva — O Último Selo · RPG grátis no navegador</title>
+<meta name="description" content="RPG de aventura 2D com visão de cima, grátis no navegador. Escolha entre 5 vocações, explore florestas, cavernas e ruínas, enfrente chefes e proteja o Último Selo. Funciona no PC e no celular, sem cadastro." />
+<meta name="theme-color" content="#1d2a1f" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="icon" type="image/svg+xml" href="img/icon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png" />
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+<link rel="canonical" href="https://alfadossentauros-lang.github.io/vila-de-pedralva/" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:site_name" content="Vila de Pedralva" />
+<meta property="og:title" content="Vila de Pedralva — O Último Selo" />
+<meta property="og:description" content="RPG de aventura 2D no navegador: 5 vocações, chefes, missões e um selo antigo para proteger. Grátis, no PC e no celular." />
+<meta property="og:url" content="https://alfadossentauros-lang.github.io/vila-de-pedralva/" />
+<meta property="og:image" content="https://alfadossentauros-lang.github.io/vila-de-pedralva/img/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Herói na Vila de Pedralva com o título do jogo" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Vila de Pedralva — O Último Selo" />
+<meta name="twitter:description" content="RPG de aventura 2D no navegador: 5 vocações, chefes, missões e um selo antigo para proteger." />
+<meta name="twitter:image" content="https://alfadossentauros-lang.github.io/vila-de-pedralva/img/og-image.jpg" />
+<style>
+  :root { --bg:#0e130f; --card:#172017; --line:#3e4a33; --gold:#f3d98f; --gold2:#e6c15a; --text:#ece6d8; --muted:#b9b29f; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: var(--bg); color: var(--text); font: 17px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  a { color: var(--gold); }
+  .wrap { width: min(1080px, 100% - 32px); margin: 0 auto; }
+  header.hero { position: relative; overflow: hidden; padding: 64px 0 56px; border-bottom: 1px solid var(--line);
+    background: radial-gradient(ellipse at 70% 0%, #34452e 0%, transparent 60%), linear-gradient(180deg,#152013,#0e130f); }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
+  .brand { display:flex; align-items:center; gap: 12px; color: var(--muted); font-size: 15px; letter-spacing: .4px; }
+  .brand img { width: 44px; height: 44px; }
+  h1 { font-family: Georgia, "Noto Serif", serif; color: var(--gold); font-size: clamp(40px, 6vw, 64px); line-height: 1.05; margin: 16px 0 6px;
+    text-shadow: 0 3px 0 #4a3510, 0 8px 24px #000; }
+  .sub { font-family: Georgia, "Noto Serif", serif; font-style: italic; color: #e3d2a4; font-size: clamp(22px, 3vw, 30px); margin: 0 0 18px; }
+  .pitch { font-size: 19px; color: #ddd6c4; max-width: 34em; margin: 0 0 26px; }
+  .cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; padding: 0 34px; border-radius: 12px;
+    background: linear-gradient(180deg,#e9c763,#b8902e); color: #22180a; font-weight: 800; font-size: 22px; text-decoration: none;
+    box-shadow: 0 6px 0 #6e5216, 0 12px 30px #0009; transition: transform .1s; }
+  .cta:hover { transform: translateY(-2px); } .cta:active { transform: translateY(2px); box-shadow: 0 3px 0 #6e5216; }
+  .cta-note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+  .hero-shot { border-radius: 12px; border: 1px solid #8d784d; box-shadow: 0 20px 50px #000b; width: 100%; height: auto; display: block; }
+  section { padding: 56px 0; border-bottom: 1px solid #1f2a1d; }
+  h2 { font-family: Georgia, "Noto Serif", serif; color: var(--gold); font-size: 32px; margin: 0 0 22px; }
+  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  figure img { display:block; width: 100%; height: auto; }
+  figcaption { padding: 10px 14px; color: var(--muted); font-size: 15px; }
+  .phone-row { display: grid; grid-template-columns: 260px 1fr; gap: 28px; align-items: center; margin-top: 26px; }
+  .phone { border-radius: 26px; border: 6px solid #2b3326; box-shadow: 0 16px 40px #000a; width: 100%; height: auto; display:block; }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .feat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  .feat b { display:block; color: var(--gold); font-size: 18px; margin-bottom: 6px; }
+  .feat p { margin: 0; color: #d3ccb9; font-size: 16px; }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .box h3 { margin: 0 0 10px; color: var(--gold); font-size: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  td { padding: 7px 4px; border-bottom: 1px solid #263123; vertical-align: top; }
+  td:first-child { white-space: nowrap; color: var(--gold); padding-right: 14px; }
+  kbd { display:inline-block; min-width: 24px; padding: 1px 7px; border: 1px solid #6b5f40; border-bottom-width: 3px; border-radius: 5px; background:#211f17; color:#f3e3b5; font: 600 14px/1.5 ui-monospace, Consolas, monospace; text-align:center; }
+  .save { background: linear-gradient(180deg,#1b2618,#152013); border:1px solid #5b6b3f; border-radius: 12px; padding: 20px 22px; }
+  .save p { margin: 0 0 10px; } .save p:last-child { margin: 0; }
+  .final { text-align: center; padding: 64px 0; }
+  footer { padding: 26px 0 40px; color: #8f8a7c; font-size: 14px; text-align: center; }
+  @media (max-width: 860px) {
+    .hero-grid, .controls, .phone-row { grid-template-columns: 1fr; }
+    .features { grid-template-columns: 1fr 1fr; }
+    header.hero { padding: 36px 0 40px; }
+    .phone-row .phone { max-width: 260px; margin: 0 auto; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .gallery, .features { grid-template-columns: 1fr; }
+    .cta { width: 100%; }
+    h2 { font-size: 27px; }
+    section { padding: 40px 0; }
+    .pitch { font-size: 17px; }
+  }
+</style>
+<style>
+  button.cta { border: 0; cursor: pointer; font-family: inherit; }
+  .fb-landing-btn { background: linear-gradient(180deg,#3a4a33,#24301f); color: #ffe7a3; border: 1px solid #9a804f !important; box-shadow: 0 6px 0 #121a10, 0 12px 30px #0009; font-size: 20px; }
+</style>
+<style id="fbStyle">
+  /* ===== Feedback (Netlify Forms) ===== */
+  .fb-bg { position: fixed; inset: 0; z-index: 90; display: none; align-items: center; justify-content: center;
+    padding: 10px; background: rgba(6,8,12,.8); }
+  .fb-bg.open { display: flex; }
+  .fb-modal { width: min(560px, 100%); max-height: 100%; overflow-y: auto; box-sizing: border-box;
+    background: #171a22; color: #ece6d8; border: 1px solid #9a804f; border-radius: 12px; padding: 16px 18px;
+    box-shadow: 0 18px 48px rgba(0,0,0,.75); font: 15px/1.45 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; text-align: left; }
+  .fb-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  .fb-head h2 { margin: 0; font-size: 20px; color: #f3d98f; font-family: Georgia, serif; }
+  .fb-modal button { font: inherit; cursor: pointer; border-radius: 7px; min-height: 44px; padding: 8px 16px; }
+  .fb-x { background: #262c3a; color: #ece6d8; border: 1px solid rgba(255,255,255,.18); min-width: 44px; }
+  .fb-intro { margin: 0 0 8px; color: #b9b29f; font-size: 14px; }
+  .fb-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+  .fb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .fb-stars { border: 0; padding: 0; margin: 4px 0 6px; }
+  .fb-stars legend { font-weight: 700; color: #f3d98f; padding: 0; }
+  .fb-req { color: #b9b29f; font-weight: 400; font-size: 13px; }
+  .fb-star-row { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 2px; }
+  .fb-star-row input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .fb-star-row label { width: 46px; height: 46px; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 34px; line-height: 1; color: #5a5648; cursor: pointer; border-radius: 8px; }
+  .fb-star-row label:hover, .fb-star-row label:hover ~ label,
+  .fb-star-row input:checked ~ label { color: #f0c654; }
+  .fb-star-row input:focus-visible + label { outline: 2px solid #f6d47a; outline-offset: 1px; }
+  .fb-star-text { min-height: 1.2em; font-size: 13px; color: #d9c79a; }
+  .fb-label { display: block; margin: 8px 0 3px; font-size: 14px; color: #e3dcc9; }
+  .fb-label small { color: #9a9483; }
+  .fb-modal textarea, .fb-modal input[type=text], .fb-modal input[type=email] { width: 100%; box-sizing: border-box;
+    background: #101319; color: #ece6d8; border: 1px solid rgba(255,255,255,.18); border-radius: 7px; padding: 8px 10px;
+    font: inherit; font-size: 16px; min-height: 44px; resize: vertical; user-select: text; -webkit-user-select: text; }
+  .fb-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fb-privacy { color: #9a9483; font-size: 12.5px; margin: 10px 0 6px; }
+  .fb-status { background: #3a1c16; border: 1px solid #d9775f; color: #ffe1d6; border-radius: 8px; padding: 8px 10px; font-size: 14px; }
+  .fb-status[hidden] { display: none; }
+  .fb-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+  .fb-cancel { background: #262c3a; color: #ece6d8; border: 1px solid rgba(255,255,255,.18); }
+  .fb-send { background: #3b2f14; color: #ffe7a3; border: 1px solid #9c7f33; font-weight: 700; }
+  .fb-send:disabled { opacity: .6; cursor: default; }
+  .fb-thanks { text-align: center; padding: 18px 6px; }
+  .fb-thanks[hidden], #fbForm[hidden] { display: none; }
+  .fb-thanks-icon { font-size: 40px; }
+  .fb-thanks h3 { color: #f3d98f; margin: 6px 0; font-family: Georgia, serif; }
+  .fb-offline { text-align: center; padding: 10px 4px; }
+  .fb-offline a { color: #f3d98f; }
+  @media (max-width: 520px) { .fb-two { grid-template-columns: 1fr; gap: 0; } .fb-modal { padding: 12px 14px; } }
+  @media (max-height: 540px) { .fb-modal textarea { min-height: 44px; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="brand"><img src="img/icon.svg" alt="" width="44" height="44" /> RPG grátis no navegador</div>
+      <h1>Vila de Pedralva</h1>
+      <p class="sub">O Último Selo</p>
+      <p class="pitch">Um RPG de aventura com visão de cima. Escolha sua vocação, explore florestas, pântanos, cavernas e ruínas geladas, ajude os moradores e enfrente os chefes que ameaçam o selo antigo de Pedralva.</p>
+      <a class="cta" href="jogar.html">▶ Jogar agora</a>
+      <p class="cta-note">Grátis, sem cadastro e sem instalar nada. Funciona no PC e no celular.</p>
+    </div>
+    <img class="hero-shot" src="img/vila.jpg" width="1280" height="720" alt="O herói caçador e sua loba Faísca na praça da Vila de Pedralva" />
+  </div>
+</header>
+
+<main>
+  <section id="imagens">
+    <div class="wrap">
+      <h2>Imagens do jogo</h2>
+      <div class="gallery">
+        <figure><img src="img/dialogo.jpg" width="1280" height="720" loading="lazy" alt="Conversa com Tico, o guia da vila, com missões para aceitar" /><figcaption>Converse com os moradores e aceite missões.</figcaption></figure>
+        <figure><img src="img/caverna.jpg" width="1280" height="720" loading="lazy" alt="Feiticeiro enfrentando esqueletos na Caverna das Sombras" /><figcaption>Desça à Caverna das Sombras e enfrente esqueletos e golens.</figcaption></figure>
+        <figure><img src="img/neve.jpg" width="1280" height="720" loading="lazy" alt="Druida de nível 18 nos Campos de Neve, perto das Ruínas Antigas" /><figcaption>Chegue aos Campos de Neve e às Ruínas Antigas.</figcaption></figure>
+        <figure><img src="img/titulo.jpg" width="1280" height="720" loading="lazy" alt="Tela de título com as cinco vocações" /><figcaption>Cinco vocações, cada uma com seu jeito de lutar.</figcaption></figure>
+      </div>
+      <div class="phone-row">
+        <img class="phone" src="img/celular.jpg" width="468" height="1013" loading="lazy" alt="O jogo rodando na tela de um celular, com setas e botões de toque" />
+        <div>
+          <h2 style="margin-bottom:10px">Também no celular</h2>
+          <p>Toque no chão para andar, use as setas na tela e os botões grandes de habilidade. Faça pinça com dois dedos para aproximar ou afastar o mapa. O painel de objetivo fica recolhido para sobrar espaço: toque nele para abrir.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="novidades">
+    <div class="wrap">
+      <h2>Novidades da versão 13.2</h2>
+      <div class="features">
+        <div class="feat"><b>Faísca protetora</b><p>A loba do caçador agora segura a atenção dos inimigos: em cerca de metade dos combates eles vão atrás dela primeiro. Ela tem mais vida e uma barra de vida visível.</p></div>
+        <div class="feat"><b>Mordidas que aparecem</b><p>O dano da Faísca surge em números verdes com uma patinha, e ela avança ao morder. Se ela cair, volta sozinha depois de um tempo fora de combate ou com Chamar Faísca.</p></div>
+        <div class="feat"><b>Rosnado</b><p>Nova habilidade do caçador (nível 5): a Faísca rosna e atrai os inimigos próximos por 4 segundos.</p></div>
+        <div class="feat"><b>Barra de atalhos arrastável</b><p>Arraste as habilidades e poções para mudar de lugar, trocar ou tirar da barra, como no WoW. As teclas seguem a posição do espaço.</p></div>
+        <div class="feat"><b>Painel Habilidades</b><p>A tecla K ou o botão Habilidades abre a lista de todas as habilidades da classe, inclusive as bloqueadas com o nível em que liberam, e as poções, para arrastar até a barra.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="recursos">
+    <div class="wrap">
+      <h2>O que tem no jogo</h2>
+      <div class="features">
+        <div class="feat"><b>5 vocações</b><p>Cavaleiro, Paladino, Caçador (com a loba Faísca), Feiticeiro e Druida.</p></div>
+        <div class="feat"><b>Mundo para explorar</b><p>Vila, floresta, pântano, cripta, caverna, neve e ruínas, cada região com seu nível recomendado.</p></div>
+        <div class="feat"><b>Chefes</b><p>Rainha Aracna, Rei Esqueleto, Lorde das Ruínas e o desafio final do Último Selo.</p></div>
+        <div class="feat"><b>Missões e história</b><p>Ajude Tico, Dona Marta, Borin, Capitã Helena e o Sábio Eldor.</p></div>
+        <div class="feat"><b>Evolução até o nível 25</b><p>Novas habilidades e técnicas, equipamentos, ferreiro, baús e coleta.</p></div>
+        <div class="feat"><b>Leve e offline</b><p>Um único arquivo, sem anúncios. Depois de aberto, funciona até sem internet.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="controles">
+    <div class="wrap">
+      <h2>Como jogar</h2>
+      <div class="controls">
+        <div class="box">
+          <h3>🖥️ No PC</h3>
+          <table>
+            <tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> ou setas</td><td>Andar (ou clique no chão)</td></tr>
+            <tr><td><kbd>Espaço</kbd></td><td>Atacar o inimigo mais próximo</td></tr>
+            <tr><td><kbd>E</kbd></td><td>Falar com moradores e interagir</td></tr>
+            <tr><td><kbd>1</kbd>–<kbd>4</kbd>, <kbd>8</kbd> <kbd>9</kbd></td><td>Habilidades e técnicas</td></tr>
+            <tr><td><kbd>5</kbd> <kbd>6</kbd> <kbd>7</kbd></td><td>Queijo, poção de vida, poção de mana</td></tr>
+            <tr><td><kbd>B</kbd> <kbd>Q</kbd> <kbd>M</kbd> <kbd>C</kbd></td><td>Mochila, missões, mapa, personagem</td></tr>
+            <tr><td><kbd>+</kbd> <kbd>−</kbd> / roda do mouse</td><td>Zoom do mapa</td></tr>
+            <tr><td><kbd>Enter</kbd></td><td>Chat (digite <b>/ajuda</b>)</td></tr>
+          </table>
+        </div>
+        <div class="box">
+          <h3>📱 No celular</h3>
+          <table>
+            <tr><td>Tocar no chão</td><td>Andar até o ponto</td></tr>
+            <tr><td>Setas na tela</td><td>Andar um passo</td></tr>
+            <tr><td>Tocar no inimigo</td><td>Selecionar e atacar</td></tr>
+            <tr><td>Tocar no morador</td><td>Ir até ele e conversar</td></tr>
+            <tr><td>Botões de baixo</td><td>Habilidades e poções</td></tr>
+            <tr><td>Pinça (2 dedos)</td><td>Aproximar ou afastar o mapa</td></tr>
+            <tr><td>Botões de cima</td><td>Personagem, mochila, missões, mapa, progresso</td></tr>
+          </table>
+          <p style="color:var(--muted);font-size:15px;margin:12px 0 0">Dica: deitar o celular (modo paisagem) mostra mais do mapa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="progresso">
+    <div class="wrap">
+      <h2>Seu progresso</h2>
+      <div class="save">
+        <p>💾 O jogo <b>salva sozinho no seu navegador</b>, neste aparelho. Não precisa de conta.</p>
+        <p>Se você limpar os dados do navegador, usar uma janela anônima ou trocar de aparelho, o progresso não vai junto. Para guardar uma cópia, abra <b>Progresso → Exportar progresso</b> dentro do jogo: ele baixa um arquivo pequeno.</p>
+        <p>Para continuar em outro aparelho ou navegador, abra o jogo lá e use <b>Importar ou exportar progresso</b> na tela inicial e escolha esse arquivo.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="opiniao">
+    <div class="wrap" style="text-align:center">
+      <h2>Dê sua opinião</h2>
+      <p style="color:#d3ccb9;max-width:36em;margin:0 auto 20px">Jogou a Vila de Pedralva? Conte o que achou, avise se encontrou algum bug e mande suas sugestões nos comentários da página do jogo no itch.io.</p>
+      <a class="cta fb-landing-btn" href="https://viladepedralva.itch.io/vila-de-pedralva" target="_blank" rel="noopener">💬 Deixe seu comentário</a>
+      <p style="color:#d3ccb9;margin:14px 0 0">Os comentários ficam na página do jogo no itch.io.</p>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Pronto para proteger Pedralva?</h2>
+      <a class="cta" href="jogar.html">▶ Jogar agora</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">Vila de Pedralva — O Último Selo · Criado por Carlos J. Lima · arte e sons gerados pelo próprio jogo · versão 13.2</div>
+</footer>
+
+
+<script data-goatcounter="https://pedralva.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  var fila = [];
+  function enviar(nome) {
+    try {
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({ path: "evento-" + nome, title: "evento-" + nome, event: true });
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  window.pedralvaContar = function (nome) {
+    try { if (!enviar(nome)) fila.push(nome); } catch (e) {}
+  };
+  var tentativas = 0;
+  var timer = setInterval(function () {
+    try {
+      tentativas++;
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        while (fila.length) enviar(fila.shift());
+      }
+      if (!fila.length || tentativas > 20) clearInterval(timer);
+    } catch (e) { clearInterval(timer); }
+  }, 500);
+  document.querySelectorAll("a.cta").forEach(function (a) {
+    a.addEventListener("click", function () { window.pedralvaContar("jogar-agora"); });
+  });
+  var cont = document.getElementById("btnContinue");
+  if (cont) cont.addEventListener("click", function () { window.pedralvaContar("continuar"); });
+  var lista = document.getElementById("vocList");
+  if (lista) {
+    lista.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-voc]")) window.pedralvaContar("novo-jogo"); });
+    lista.addEventListener("keydown", function (e) {
+      if ((e.key === "Enter" || e.key === " ") && e.target.closest && e.target.closest("[data-voc]")) window.pedralvaContar("novo-jogo");
+    });
+  }
+})();
+</script>
+</body>
+</html>
