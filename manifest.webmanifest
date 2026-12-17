@@ -1,8 +1,8 @@
 {
-  "name": "Vila de Pedralva",
+  "name": "Pedralva Village",
   "short_name": "Pedralva",
-  "description": "Vila de Pedralva — O Último Selo. RPG 2D para jogar no navegador.",
-  "lang": "pt-BR",
+  "description": "Pedralva Village — The Last Seal. A 2D RPG to play in your browser.",
+  "lang": "en",
   "start_url": "./jogar.html",
   "scope": "./",
   "display": "fullscreen",
